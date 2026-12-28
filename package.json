@@ -1,0 +1,12 @@
+{
+  "name": "mahdi-taromi-personal-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Independent bilingual static personal-brand website for Mahdi Taromi.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check"
+  },
+  "engines": { "node": ">=20" }
+}
