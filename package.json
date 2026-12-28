@@ -1,8 +1,8 @@
 {
-  "name": "mahdi-taromi-personal-site",
+  "name": "1me-mahdi-taromi",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.1.0",
-  "description": "Independent bilingual static personal-brand website for Mahdi Taromi.",
+  "description": "Independent bilingual static personal website for Mahdi Taromi, ready for GitHub Pages.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",

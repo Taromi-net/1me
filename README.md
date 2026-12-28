@@ -1,36 +1,47 @@
-# Mahdi Taromi — Independent Personal Website
+# 1me — Mahdi Taromi
 
-This directory is a separate static product inside the Sentinelweb repository. It does not import, call, or require the SentinelWeb Flask application, database, Redis, PostgreSQL, authentication, or API services.
+A standalone bilingual static personal website for Mahdi Taromi, prepared for GitHub Pages at:
+
+- English: https://taromi-net.github.io/1me/
+- Persian: https://taromi-net.github.io/1me/fa/
 
 ## Requirements
 
 - Node.js 20 or newer
-- No npm dependencies and no paid services
+- No npm dependencies and no paid runtime services
 
-## Build and check
+## Build locally
 
 ```bash
-cd personal-site
-npm run build
-npm run check
+npm test
 ```
 
-The build copies the deployable static source from `src/` into `dist/`. The output is ordinary HTML, CSS, JavaScript, JSON, and local assets. It can be served by any static web host or Nginx.
+The production output is written to `dist/`. It is ordinary HTML, CSS, JavaScript, SVG, `robots.txt`, and `sitemap.xml` and can be deployed to GitHub Pages or any static host.
 
-## Languages and URL mapping
+## GitHub Pages
 
-- `src/index.html`: English page for the existing international profile URL.
-- `src/fa/index.html`: Persian page, built as a self-contained second output in `dist/fa/`.
-- Canonical and hreflang values are intentionally documented in `docs/DEPLOYMENT.md`; verify the final host/path mapping before publishing.
+1. Push this project to the `main` branch of `Taromi-net/1me`.
+2. Open **Settings → Pages** in the repository.
+3. Under **Build and deployment**, select **GitHub Actions** as the source.
+4. The workflow in `.github/workflows/pages.yml` builds and checks the website, then publishes `dist/`.
 
-## 3D model
+The repository site is served under `/1me/`; relative asset and navigation paths are used to preserve that prefix.
 
-The 1958 Aston Martin DBR1 model and the locally bundled model-viewer runtime are loaded only after a visitor explicitly activates the 3D experience. The model is approximately 9.86 MB, so it is never preloaded. Existing repository attribution credits OUTPISTON and states that permission was obtained. Preserve that attribution.
+## Included content
 
-## Privacy
+- English and Persian pages
+- Responsive navigation and layouts
+- Reduced-motion support and keyboard focus styles
+- Local SVG visual assets; no remote image dependencies
+- Search metadata, Person JSON-LD, alternate-language links, sitemap and robots file
+- Automated GitHub Pages deployment workflow
 
-The initial static site intentionally avoids publishing a phone number, home address, birth date, or private contact details. The contact CTA uses a public GitHub profile link until a dedicated professional contact channel is explicitly selected.
+## Content integrity
 
-## Important
+The portfolio descriptions are intentionally concise and do not contain invented performance metrics, awards, client names or certifications. Project links and descriptions should be reviewed by the owner before public release.
 
-This is a separate product and must be deployed only to the intended personal-profile path. Do not replace the SentinelWeb home page, alter DNS, change production routing, or deploy without explicit approval.
+The source repository contained a large Aston Martin model and model-viewer runtime, but those binary files were not present in the `1me` repository at the time this archive was assembled. This portable edition therefore uses an original local vector composition for the visual-engineering section rather than claiming to include that 3D model.
+
+## License and assets
+
+The site source and custom SVG artwork are provided for this personal-brand project. No third-party fonts, JavaScript libraries or remote assets are required.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /1me/
+Sitemap: https://taromi-net.github.io/1me/sitemap.xml

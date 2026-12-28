@@ -1,33 +1,14 @@
 # Architecture
 
-## Production model
+The product is a static website with no server runtime, database, authentication, build-time API or third-party JavaScript dependency.
 
-The website is a static artifact. Node.js is used only for the build/check scripts. Production hosting serves files; it does not run Node, Flask, a database, Redis, a worker, or an API.
+- `src/index.html`: English page.
+- `src/fa/index.html`: Persian page.
+- `src/site.css`: shared responsive design system.
+- `src/site.js`: accessible mobile navigation and optional scroll reveal behavior.
+- `src/assets/*.svg`: local vector artwork.
+- `scripts/build.mjs`: copies `src/` into `dist/` and writes `robots.txt` and `sitemap.xml`.
+- `scripts/check.mjs`: validates page metadata, anchors and local asset references.
+- `.github/workflows/pages.yml`: GitHub Pages build and deployment.
 
-## Structure
-
-- `src/index.html` — English page.
-- `src/fa/index.html` — Persian page.
-- `src/site.css` — shared responsive design system.
-- `src/site.js` — progressive-enhancement interactions.
-- `src/assets/` — copied local images and optional 3D assets.
-- `scripts/build.mjs` — dependency-free copy build.
-- `scripts/check.mjs` — metadata and local-asset checks.
-- `dist/` — generated deployable output; never hand-edit.
-
-## Runtime constraints
-
-- No server-side rendering.
-- No application API requests.
-- No database or authentication.
-- No external font, animation, analytics or UI framework dependency.
-- The 3D viewer and model are loaded only after explicit visitor activation.
-- The page remains readable if JavaScript is disabled; JavaScript is limited to navigation, reveal effects and optional 3D activation.
-
-## URL mapping
-
-The intended canonical pair is:
-- English: `https://sentinelweb.xyz/mahdi-taromi`
-- Persian: `https://sentinelweb.ir/mahdi-taromi`
-
-This mapping must be checked against current production canonical tags and hosting before deployment. No DNS or routing changes are part of this repository task.
+All resource references are relative so GitHub Pages project subpath `/1me/` is preserved.

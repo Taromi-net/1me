@@ -1,19 +1,14 @@
-import { cp, rm } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const source = join(root, "..", "src");
 const output = join(root, "..", "dist");
-const faOutput = join(output, "fa");
-
-// Start from a clean output path. Copying into a non-existent destination preserves
-// src/ contents directly at dist/ rather than nesting another src/ directory.
 await rm(output, { recursive: true, force: true });
+await mkdir(output, { recursive: true });
 await cp(source, output, { recursive: true });
-// Each language output is independently deployable at /mahdi-taromi on its own host.
-await cp(join(source, "site.css"), join(faOutput, "site.css"));
-await cp(join(source, "site.js"), join(faOutput, "site.js"));
-await cp(join(source, "assets"), join(faOutput, "assets"), { recursive: true });
-console.log("English static site: personal-site/dist/");
-console.log("Persian static site: personal-site/dist/fa/ (self-contained)");
+await writeFile(join(output, "robots.txt"), "User-agent: *\nAllow: /1me/\nSitemap: https://taromi-net.github.io/1me/sitemap.xml\n");
+await writeFile(join(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n  <url><loc>https://taromi-net.github.io/1me/</loc><xhtml:link rel="alternate" hreflang="en" href="https://taromi-net.github.io/1me/"/><xhtml:link rel="alternate" hreflang="fa" href="https://taromi-net.github.io/1me/fa/"/><priority>1.0</priority></url>\n  <url><loc>https://taromi-net.github.io/1me/fa/</loc><xhtml:link rel="alternate" hreflang="en" href="https://taromi-net.github.io/1me/"/><xhtml:link rel="alternate" hreflang="fa" href="https://taromi-net.github.io/1me/fa/"/><priority>0.8</priority></url>\n</urlset>\n`);
+// GitHub Pages serves this repository site below /1me/. Relative links in both pages keep that path intact.
+console.log(`Built static website to ${output}`);
